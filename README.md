@@ -14,7 +14,7 @@ The companion workbook defining official user stories, role permissions and late
 
 ## Technology stack
 
-- Java 17, Spring Boot 3.5, Spring Web, Spring Security, Spring Data JPA, Hibernate and Maven
+- Java 25, Spring Boot 3.5, Spring Web, Spring Security, Spring Data JPA, Hibernate and Maven
 - Angular 14, TypeScript, HTML and CSS
 - Oracle Database 21c XE, Oracle SQL and JDBC, using `XEPDB1`
 - Git, GitHub and Postman-compatible REST endpoints
@@ -32,7 +32,7 @@ DEVELOPMENT_STATUS.md
 
 ## Prerequisites
 
-- Java 17 and Maven 3.6.3 or later
+- Java 25 and Maven 3.9 or later
 - Node.js 16.14 or later and npm 8
 - Angular CLI 14.2 (the generated project pins Angular CLI 14.2)
 - Oracle Database 21c XE with `XEPDB1` open
