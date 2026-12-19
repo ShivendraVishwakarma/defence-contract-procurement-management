@@ -1,72 +1,80 @@
 # Defence Contract and Procurement Management (J14)
 
-A full-stack MCA project for managing fictional defence contracts, procurement requests, vendor assessments, invoices and payments. Sprint 0 establishes the application foundation, Oracle schema, initial wireframes and secure login. All sample data is fictional and non-sensitive.
+A full-stack learning project for managing fictional defence contracts, procurement requests, vendor assessments, invoices and payments. The browser application uses Angular; a Spring Boot REST API connects it to PostgreSQL. All sample data is fictional.
 
-## Project details
+## Technology
 
-- College: ABES Engineering College
-- Course: MCA 2nd Year
-- Skill track: FSD Java
-- Project code: J14
-- Users named in the brief: Safety Officer and Contracts Manager
-
-The companion workbook defining official user stories, role permissions and later sprint allocation was not present when Sprint 0 began. No story IDs or later sprint allocations have been invented.
-
-## Technology stack
-
-- Java 25, Spring Boot 3.5, Spring Web, Spring Security, Spring Data JPA, Hibernate and Maven
+- Java 25, Spring Boot 3.5, Spring Web, Spring Security, Spring Data JPA and Maven
 - Angular 14, TypeScript, HTML and CSS
-- Oracle Database 21c XE, Oracle SQL and JDBC, using `XEPDB1`
-- Git, GitHub and Postman-compatible REST endpoints
+- PostgreSQL, SQL and JDBC
 
-## Structure
+## Project folders
 
 ```text
 backend/       Spring Boot REST API and tests
-frontend/      Angular 14 application
-database/      Oracle schema and fictional seed data
-docs/          database design, wireframes, API and sprint review notes
-README.md
-DEVELOPMENT_STATUS.md
+frontend/      Angular application
+database/      PostgreSQL schema, sample data and ER diagram
+docs/          API documentation, design notes, requirements and reports
+scripts/       Optional API verification scripts
 ```
 
-## Prerequisites
+## Requirements
 
 - Java 25 and Maven 3.9 or later
 - Node.js 16.14 or later and npm 8
-- Angular CLI 14.2 (the generated project pins Angular CLI 14.2)
-- Oracle Database 21c XE with `XEPDB1` open
+- PostgreSQL 15 or later, with a database and login created for this app
 
-## Oracle setup
+## Create a fresh database
 
-1. `J14_APP` exists in `XEPDB1` and is the application schema owner. Supply its password locally through `ORACLE_DB_PASSWORD`; the project does not use `SYS` for application runtime.
-2. Run `database/schema.sql` once in that schema. It is create-only and does not drop objects.
-3. Run `database/seed_data.sql` after the schema. It inserts fictional reference and transaction records, including five documented boundary cases. Seed account hashes are irrecoverable placeholders and cannot be used to log in; arrange an approved password reset before a live login demonstration.
-4. Supply database access through process environment variables. Do not commit credentials:
+In PostgreSQL, create a database named `j14_app` and a user that owns it. For example, from `psql` as a PostgreSQL administrator:
 
-```powershell
-$env:ORACLE_JDBC_URL = 'jdbc:oracle:thin:@//127.0.0.1:1521/XEPDB1'
-$env:ORACLE_DB_USERNAME = 'J14_APP'
-$securePassword = Read-Host 'Application schema password' -AsSecureString
-$env:ORACLE_DB_PASSWORD = [System.Net.NetworkCredential]::new('', $securePassword).Password
+```text
+CREATE ROLE j14_app LOGIN;
+CREATE DATABASE j14_app OWNER j14_app;
+\password j14_app
+\q
 ```
 
-The application validates the schema at startup (`ddl-auto: validate`) and does not create or alter tables automatically.
-
-With SQL*Plus installed, connect using `sqlplus J14_APP@//127.0.0.1:1521/XEPDB1` (SQL*Plus prompts for the schema password), then run `@database/schema.sql` and `@database/seed_data.sql` once each from the repository root. SQL*Plus is not required for application JDBC connectivity.
-
-## Backend setup and run
-
-From the project root:
+From the project root, load the schema and fictional sample records:
 
 ```powershell
-mvn.cmd -f backend/pom.xml test
+psql -v ON_ERROR_STOP=1 -h localhost -U j14_app -d j14_app -f database/schema.sql
+psql -v ON_ERROR_STOP=1 -h localhost -U j14_app -d j14_app -f database/seed_data.sql
+```
+
+The seed accounts have placeholder password hashes and cannot log in until you set passwords for them. The schema is create-only and the seed script inserts sample records; run both once on a fresh database.
+
+To set a local demo password after seeding, connect with `psql -h localhost -U j14_app -d j14_app` and run the following for each account, replacing the example password. Do not save the query with a real password in the repository:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+UPDATE app_users
+SET password_hash = crypt('YOUR_NEW_PASSWORD', gen_salt('bf', 12))
+WHERE username = 'a.sharma';
+```
+
+Use `c.mehta` in the `WHERE` clause to set the other sample account. The update should report `UPDATE 1`.
+
+## Run the backend
+
+In PowerShell from the project root, set the password you chose above and start Spring Boot:
+
+```powershell
+$javaPath = (Get-Command java).Source
+$env:JAVA_HOME = Split-Path (Split-Path $javaPath -Parent) -Parent
+$env:DB_URL = 'jdbc:postgresql://localhost:5432/j14_app'
+$env:DB_USERNAME = 'j14_app'
+$securePassword = Read-Host 'PostgreSQL password' -AsSecureString
+$env:DB_PASSWORD = [System.Net.NetworkCredential]::new('', $securePassword).Password
 mvn.cmd -f backend/pom.xml spring-boot:run
 ```
 
-The API defaults to port 8080 and the JDBC URL and username default to `jdbc:oracle:thin:@//127.0.0.1:1521/XEPDB1` and `J14_APP`. Set `ORACLE_DB_PASSWORD` in the same shell before starting it; the password is never stored in project files. Optional settings are `SERVER_PORT` and `APP_CORS_ALLOWED_ORIGIN`.
+Keep this window open. The API listens on `http://localhost:8080`. The backend validates the existing schema at startup and does not create or modify tables automatically.
 
-## Frontend setup and run
+## Run the frontend
+
+Open a second PowerShell window in the project root:
 
 ```powershell
 cd frontend
@@ -74,23 +82,12 @@ npm.cmd install
 npm.cmd start
 ```
 
-Angular serves on port 4200 and forwards `/api` requests to `http://localhost:8080` through `proxy.conf.json`. The login flow obtains a CSRF token, then submits credentials; the server stores the authenticated context in a protected HTTP session cookie.
+Open `http://localhost:4200`. Angular forwards `/api` requests to the backend on port 8080.
 
-## Initial authentication API
+## Documentation
 
-- `GET /api/health` — liveness response
-- `GET /api/auth/csrf` — issues a CSRF token and cookie
-- `POST /api/auth/login` — validates credentials against `APP_USERS`, using BCrypt, and returns the signed-in user profile
-- `GET /api/auth/me` — returns the current session profile
-- `POST /api/auth/logout` — invalidates the authenticated session
+- API endpoints: [docs/API.md](docs/API.md)
+- Database design: [docs/DATABASE.md](docs/DATABASE.md)
+- Test status: [docs/TEST-REPORT.md](docs/TEST-REPORT.md)
 
-Login JSON: `{"username":"...","password":"..."}`. The API uses generic invalid-credential responses and does not return password hashes.
-
-## Sprint records
-
-- Initial wireframes: `docs/wireframes/sprint-0-wireframes.md`
-- Database design and ER diagram: `docs/database-design.md`
-- Sprint 0 review: `docs/sprint-reviews/sprint-0-review.md`
-- Current task and test ledger: `DEVELOPMENT_STATUS.md`
-
-The branch workflow keeps `main` stable, uses `develop` for integration and uses descriptive feature branch names while the official story workbook is unavailable. No sprint tag is created until Sprint 0 is reviewed and approved.
+The original course brief named Oracle. This implementation uses PostgreSQL by project decision; confirm with your mentor that this change is acceptable. PostgreSQL verification status is recorded in [docs/TEST-REPORT.md](docs/TEST-REPORT.md).

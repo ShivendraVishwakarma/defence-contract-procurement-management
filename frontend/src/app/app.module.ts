@@ -7,7 +7,6 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginComponent } from './login/login.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
-import { ModulePageComponent } from './module-page/module-page.component';
 import { ContractsComponent } from './contracts/contracts.component';
 import { ContractDetailComponent } from './contracts/contract-detail.component';
 import { ContractFormComponent } from './contracts/contract-form.component';
@@ -22,7 +21,6 @@ import { InvoicesComponent } from './invoices/invoices.component';
     AppComponent,
     LoginComponent,
     DashboardComponent,
-    ModulePageComponent,
     ContractsComponent,
     ContractDetailComponent,
     ContractFormComponent,
