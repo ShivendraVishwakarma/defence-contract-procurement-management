@@ -56,17 +56,17 @@ public class DatabaseSeeder implements ApplicationRunner {
                 """);
 
         // Prepopulated Admin account (insert or sync password if placeholder/mismatched)
-        var existingAdmin = jdbc.queryForList(
-                "SELECT USER_ID, PASSWORD_HASH FROM APP_USERS WHERE LOWER(USERNAME) = 'admin'");
-        if (existingAdmin.isEmpty()) {
+        var existingAdminHashes = jdbc.queryForList(
+                "SELECT PASSWORD_HASH FROM APP_USERS WHERE LOWER(USERNAME) = 'admin'", String.class);
+        if (existingAdminHashes.isEmpty()) {
             jdbc.update("""
                     INSERT INTO APP_USERS (USERNAME, DISPLAY_NAME, EMAIL, PASSWORD_HASH, ACTIVE_FLAG)
                     VALUES ('admin', 'System Admin', 'admin@j14.local', ?, 'Y')
                     ON CONFLICT (USERNAME) DO NOTHING
                     """, passwordEncoder.encode(adminPassword));
         } else {
-            String currentHash = String.valueOf(existingAdmin.get(0).get("PASSWORD_HASH"));
-            if (!passwordEncoder.matches(adminPassword, currentHash)) {
+            String currentHash = existingAdminHashes.get(0);
+            if (currentHash == null || !passwordEncoder.matches(adminPassword, currentHash)) {
                 jdbc.update("""
                         UPDATE APP_USERS SET PASSWORD_HASH = ?, ACTIVE_FLAG = 'Y'
                         WHERE LOWER(USERNAME) = 'admin'
@@ -82,17 +82,17 @@ public class DatabaseSeeder implements ApplicationRunner {
                 """);
 
         // Demo standard User account
-        var existingUser = jdbc.queryForList(
-                "SELECT USER_ID, PASSWORD_HASH FROM APP_USERS WHERE LOWER(USERNAME) = 'user'");
-        if (existingUser.isEmpty()) {
+        var existingUserHashes = jdbc.queryForList(
+                "SELECT PASSWORD_HASH FROM APP_USERS WHERE LOWER(USERNAME) = 'user'", String.class);
+        if (existingUserHashes.isEmpty()) {
             jdbc.update("""
                     INSERT INTO APP_USERS (USERNAME, DISPLAY_NAME, EMAIL, PASSWORD_HASH, ACTIVE_FLAG)
                     VALUES ('user', 'Demo User', 'user@j14.local', ?, 'Y')
                     ON CONFLICT (USERNAME) DO NOTHING
                     """, passwordEncoder.encode(userPassword));
         } else {
-            String currentHash = String.valueOf(existingUser.get(0).get("PASSWORD_HASH"));
-            if (!passwordEncoder.matches(userPassword, currentHash)) {
+            String currentHash = existingUserHashes.get(0);
+            if (currentHash == null || !passwordEncoder.matches(userPassword, currentHash)) {
                 jdbc.update("""
                         UPDATE APP_USERS SET PASSWORD_HASH = ?, ACTIVE_FLAG = 'Y'
                         WHERE LOWER(USERNAME) = 'user'
