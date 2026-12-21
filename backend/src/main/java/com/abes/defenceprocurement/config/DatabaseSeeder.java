@@ -1,9 +1,11 @@
 package com.abes.defenceprocurement.config;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -16,20 +18,20 @@ import org.springframework.transaction.annotation.Transactional;
  * Safe and idempotent across restarts.
  */
 @Component
-@ConditionalOnBean(JdbcTemplate.class)
 @ConditionalOnProperty(name = "app.seed.enabled", havingValue = "true", matchIfMissing = true)
 public class DatabaseSeeder implements ApplicationRunner {
+    private static final Logger log = LoggerFactory.getLogger(DatabaseSeeder.class);
     private final JdbcTemplate jdbc;
     private final PasswordEncoder passwordEncoder;
     private final String adminPassword;
     private final String userPassword;
 
     public DatabaseSeeder(
-            JdbcTemplate jdbc,
+            ObjectProvider<JdbcTemplate> jdbcProvider,
             PasswordEncoder passwordEncoder,
             @Value("${app.seed.admin-password:Admin@123}") String adminPassword,
             @Value("${app.seed.user-password:User@123}") String userPassword) {
-        this.jdbc = jdbc;
+        this.jdbc = jdbcProvider.getIfAvailable();
         this.passwordEncoder = passwordEncoder;
         this.adminPassword = adminPassword;
         this.userPassword = userPassword;
@@ -38,9 +40,13 @@ public class DatabaseSeeder implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
+        if (jdbc == null) {
+            return;
+        }
         seedRolesAndUsers();
         seedLookupTables();
         seedSampleRecords();
+        log.info("DatabaseSeeder completed: ADMIN/USER roles and sample data verified.");
     }
 
     private void seedRolesAndUsers() {
