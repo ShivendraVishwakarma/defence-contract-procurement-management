@@ -4,10 +4,10 @@
       <div>
         <p class="eyebrow">DP / PROCUREMENT DESK · CONTROL CENTRE</p>
         <h1>Good day, {{ firstName }}.</h1>
+        <p class="role-line" *ngIf="profile">
+          Logged in as <span class="role-badge">{{ isAdmin ? 'Admin' : 'User' }}</span>
+        </p>
         <p class="lede">One clear view of contracts, requisitions (purchase requests), supplier evaluations, and billing.</p>
-        <div class="role-list" *ngIf="profile?.roles?.length">
-          <span class="role-badge" *ngFor="let role of profile?.roles">{{ roleLabel(role) }}</span>
-        </div>
       </div>
       <div class="hero-badge">
         <span class="online-pill"><span class="pulse"></span> Workspace online</span>

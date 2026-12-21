@@ -12,7 +12,6 @@
         <button type="button" class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.isDark ? 'Switch to light mode' : 'Switch to dark mode'">
           {{ theme.isDark ? '☀ Light' : '☾ Dark' }}
         </button>
-        <span class="role-pill" *ngIf="primaryRole">{{ primaryRole }}</span>
         <span class="avatar">{{ profile.displayName.charAt(0) || 'U' }}</span>
         <span class="account-name">{{ profile.displayName }}</span>
         <button type="button" class="signout-btn" (click)="signOut()">Sign out</button>

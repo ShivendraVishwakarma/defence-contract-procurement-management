@@ -8,7 +8,7 @@
 .welcome-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
 h1 { margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -0.03em; color: #ffffff; }
 .lede { margin: 8px 0 0; color: #c4cfc6; font-size: 14px; }
-.role-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.role-line { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; color: #c4cfc6; font-size: 13px; }
 .role-badge {
   padding: 4px 10px; border-radius: 999px; background: rgba(212, 162, 76, 0.16);
   border: 1px solid rgba(212, 162, 76, 0.45); color: var(--brass-bright); font-size: 11px; font-weight: 700;
