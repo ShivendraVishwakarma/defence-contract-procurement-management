@@ -12,6 +12,7 @@
       <a routerLink="/procurement" routerLinkActive="active"><span>⌑</span> Procurement</a>
       <a routerLink="/vendors" routerLinkActive="active"><span>◇</span> Vendors</a>
       <a routerLink="/invoices" routerLinkActive="active"><span>▧</span> Invoices &amp; payments</a>
+      <a *ngIf="isAdmin" routerLink="/users" routerLinkActive="active"><span>⊕</span> Users (Admin)</a>
       <div class="sidebar-note"><span class="status-dot"></span><span>Fictional training<br />environment</span></div>
     </aside>
 

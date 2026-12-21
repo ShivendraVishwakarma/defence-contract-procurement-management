@@ -6,21 +6,27 @@
 BEGIN;
 
 INSERT INTO APP_ROLES (ROLE_CODE, ROLE_NAME, DESCRIPTION) VALUES
-('ROLE_SAFETY_OFFICER', 'Safety Officer', 'Role named in the project brief; module permissions await the official workbook.');
+('ROLE_ADMIN', 'Admin', 'Administrator with user management and full module access.')
+ON CONFLICT (ROLE_CODE) DO NOTHING;
 INSERT INTO APP_ROLES (ROLE_CODE, ROLE_NAME, DESCRIPTION) VALUES
-('ROLE_CONTRACTS_MANAGER', 'Contracts Manager', 'Role named in the project brief; module permissions await the official workbook.');
+('ROLE_USER', 'User', 'Standard user with access to procurement modules.')
+ON CONFLICT (ROLE_CODE) DO NOTHING;
 
 INSERT INTO APP_USERS (USERNAME, DISPLAY_NAME, EMAIL, PASSWORD_HASH, ACTIVE_FLAG)
-VALUES ('a.sharma', 'Aarav Sharma', 'aarav.sharma@example.invalid', '$2a$12$bOFW3fIVSfUj5wckxkHbFuhSg4R2LFCj7mCAD.ImGPIB6y0AQ8she', 'Y');
+VALUES ('admin', 'System Admin', 'admin@j14.local', '$2a$12$bOFW3fIVSfUj5wckxkHbFuhSg4R2LFCj7mCAD.ImGPIB6y0AQ8she', 'Y')
+ON CONFLICT (USERNAME) DO NOTHING;
 INSERT INTO APP_USERS (USERNAME, DISPLAY_NAME, EMAIL, PASSWORD_HASH, ACTIVE_FLAG)
-VALUES ('c.mehta', 'Charu Mehta', 'charu.mehta@example.invalid', '$2a$12$2fZVtogWmeM.xeE9V.180eEfKKBCGfyivd2eiImhAPZiB3oy.N1h.', 'Y');
+VALUES ('user', 'Demo User', 'user@j14.local', '$2a$12$2fZVtogWmeM.xeE9V.180eEfKKBCGfyivd2eiImhAPZiB3oy.N1h.', 'Y')
+ON CONFLICT (USERNAME) DO NOTHING;
 
 INSERT INTO APP_USER_ROLES (USER_ID, ROLE_ID)
 SELECT u.USER_ID, r.ROLE_ID FROM APP_USERS u CROSS JOIN APP_ROLES r
-WHERE u.USERNAME = 'a.sharma' AND r.ROLE_CODE = 'ROLE_SAFETY_OFFICER';
+WHERE u.USERNAME = 'admin' AND r.ROLE_CODE = 'ROLE_ADMIN'
+ON CONFLICT (USER_ID, ROLE_ID) DO NOTHING;
 INSERT INTO APP_USER_ROLES (USER_ID, ROLE_ID)
 SELECT u.USER_ID, r.ROLE_ID FROM APP_USERS u CROSS JOIN APP_ROLES r
-WHERE u.USERNAME = 'c.mehta' AND r.ROLE_CODE = 'ROLE_CONTRACTS_MANAGER';
+WHERE u.USERNAME = 'user' AND r.ROLE_CODE = 'ROLE_USER'
+ON CONFLICT (USER_ID, ROLE_ID) DO NOTHING;
 
 INSERT INTO VENDOR_CATEGORIES (CATEGORY_CODE, CATEGORY_NAME) VALUES ('AERO-COMP', 'Aerospace Components');
 INSERT INTO VENDOR_CATEGORIES (CATEGORY_CODE, CATEGORY_NAME) VALUES ('ELECTRONICS', 'Electronics and Instrumentation');

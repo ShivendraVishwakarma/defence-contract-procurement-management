@@ -10,7 +10,9 @@ import { RequisitionDetailComponent } from './requisitions/requisition-detail.co
 import { RequisitionFormComponent } from './requisitions/requisition-form.component';
 import { VendorEvaluationsComponent } from './vendors/vendor-evaluations.component';
 import { InvoicesComponent } from './invoices/invoices.component';
+import { UsersComponent } from './users/users.component';
 import { AuthGuard } from './shared/auth.guard';
+import { AdminGuard } from './shared/admin.guard';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -25,6 +27,7 @@ const routes: Routes = [
   { path: 'procurement', component: RequisitionsComponent, canActivate: [AuthGuard] },
   { path: 'vendors', component: VendorEvaluationsComponent, canActivate: [AuthGuard] },
   { path: 'invoices', component: InvoicesComponent, canActivate: [AuthGuard] },
+  { path: 'users', component: UsersComponent, canActivate: [AuthGuard, AdminGuard] },
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
   { path: '**', redirectTo: 'dashboard' }
 ];

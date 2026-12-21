@@ -1,0 +1,22 @@
+.page { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem 3rem; font-family: system-ui, -apple-system, sans-serif; color: #16232e; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
+.back { color: #0f766e; text-decoration: none; font-size: .875rem; font-weight: 600; }
+.eyebrow { margin: .5rem 0 .25rem; font-size: .75rem; letter-spacing: .08em; color: #526576; font-weight: 700; }
+h1 { margin: 0; font-size: 1.75rem; }
+h2 { margin: 0 0 1rem; font-size: 1.125rem; }
+.sub { margin: .25rem 0 0; color: #526576; }
+.panel { background: #fff; border: 1px solid #d8e1e8; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .9rem; align-items: end; }
+label { display: flex; flex-direction: column; gap: .35rem; font-size: .85rem; font-weight: 600; color: #334e68; }
+input, select { padding: .55rem .7rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: .92rem; }
+.actions { display: flex; align-items: center; }
+button.primary { background: #0f2a3a; color: #fff; border: 0; border-radius: 8px; padding: .6rem 1.1rem; font-weight: 600; cursor: pointer; }
+button.secondary { background: #fff; color: #0f2a3a; border: 1px solid #cbd5e1; border-radius: 8px; padding: .55rem .95rem; font-weight: 600; cursor: pointer; }
+button.small { padding: .35rem .7rem; font-size: .82rem; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .65rem .6rem; border-bottom: 1px solid #e2e8f0; }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #526576; }
+.pill { display: inline-block; background: #e6f4f2; color: #0f766e; padding: .18rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+.error { color: #b91c1c; margin: .75rem 0 0; font-size: .9rem; font-weight: 600; }
+.success { color: #0f766e; margin: .75rem 0 0; font-size: .9rem; font-weight: 600; }
+.muted { color: #64748b; }

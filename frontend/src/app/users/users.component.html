@@ -1,0 +1,71 @@
+<div class="page">
+  <header class="page-head">
+    <div>
+      <a class="back" routerLink="/dashboard">Back to overview</a>
+      <p class="eyebrow">PROJECT J14 · ADMIN</p>
+      <h1>User management</h1>
+      <p class="sub">Create and manage ADMIN and USER accounts.</p>
+    </div>
+    <button type="button" class="secondary" (click)="load()" [disabled]="loading">Refresh</button>
+  </header>
+
+  <section class="panel">
+    <h2>Create new user</h2>
+    <form class="form-grid" (ngSubmit)="create()">
+      <label>Username
+        <input name="username" [(ngModel)]="form.username" required minlength="3" maxlength="50" placeholder="e.g. r.verma" />
+      </label>
+      <label>Full name
+        <input name="displayName" [(ngModel)]="form.displayName" required maxlength="120" placeholder="e.g. Riya Verma" />
+      </label>
+      <label>Email
+        <input name="email" type="email" [(ngModel)]="form.email" required maxlength="160" placeholder="e.g. riya@j14.local" />
+      </label>
+      <label>Password
+        <input name="password" type="password" [(ngModel)]="form.password" required minlength="6" maxlength="72" placeholder="Min 6 characters" />
+      </label>
+      <label>Role
+        <select name="role" [(ngModel)]="form.role">
+          <option value="USER">USER</option>
+          <option value="ADMIN">ADMIN</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button type="submit" class="primary" [disabled]="saving">{{ saving ? 'Creating...' : 'Create user' }}</button>
+      </div>
+    </form>
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <p class="success" *ngIf="success">{{ success }}</p>
+  </section>
+
+  <section class="panel">
+    <h2>Registered users</h2>
+    <p class="muted" *ngIf="loading">Loading users...</p>
+    <table *ngIf="!loading && users.length">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of users">
+          <td><strong>{{ u.username }}</strong></td>
+          <td>{{ u.displayName }}</td>
+          <td>{{ u.email }}</td>
+          <td><span class="pill" *ngFor="let r of u.roles">{{ roleLabel(r) }}</span></td>
+          <td>{{ u.active ? 'Active' : 'Inactive' }}</td>
+          <td>
+            <button type="button" class="secondary small" (click)="toggleStatus(u)">
+              {{ u.active ? 'Deactivate' : 'Activate' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

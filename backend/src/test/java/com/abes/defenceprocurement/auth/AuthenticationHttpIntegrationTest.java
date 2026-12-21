@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.abes.defenceprocurement.user.AppRole;
+import com.abes.defenceprocurement.user.AppRoleRepository;
 import com.abes.defenceprocurement.user.AppUser;
 import com.abes.defenceprocurement.user.AppUserRepository;
 import com.abes.defenceprocurement.contract.ContractRepository;
@@ -50,6 +51,7 @@ class AuthenticationHttpIntegrationTest {
     @Autowired private MockMvc mvc;
     @Autowired private PasswordEncoder passwordEncoder;
     @MockBean private AppUserRepository users;
+    @MockBean private AppRoleRepository appRoles;
     @MockBean private ContractRepository contracts;
     @MockBean private VendorRepository vendors;
     @MockBean private ContractStatusRepository contractStatuses;

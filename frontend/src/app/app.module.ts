@@ -15,6 +15,7 @@ import { RequisitionDetailComponent } from './requisitions/requisition-detail.co
 import { RequisitionFormComponent } from './requisitions/requisition-form.component';
 import { VendorEvaluationsComponent } from './vendors/vendor-evaluations.component';
 import { InvoicesComponent } from './invoices/invoices.component';
+import { UsersComponent } from './users/users.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +29,8 @@ import { InvoicesComponent } from './invoices/invoices.component';
     RequisitionDetailComponent,
     RequisitionFormComponent,
     VendorEvaluationsComponent,
-    InvoicesComponent
+    InvoicesComponent,
+    UsersComponent
   ],
   imports: [
     BrowserModule,

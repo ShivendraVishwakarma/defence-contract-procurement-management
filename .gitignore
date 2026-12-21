@@ -48,6 +48,10 @@ playwright-report/
 *.pem
 *.key
 *.pfx
+
+# Generated reports and screenshots
+output/
+
 *.p12
 *.jks
 *.keystore

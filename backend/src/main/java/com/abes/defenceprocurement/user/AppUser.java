@@ -52,11 +52,23 @@ public class AppUser {
 
     protected AppUser() { }
 
+    public AppUser(String username, String displayName, String email, String passwordHash, Set<AppRole> roles) {
+        this.username = username;
+        this.displayName = displayName;
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.activeFlag = "Y";
+        this.createdAt = LocalDateTime.now();
+        this.roles = new HashSet<>(roles);
+    }
+
     public Long getId() { return id; }
     public String getUsername() { return username; }
     public String getDisplayName() { return displayName; }
     public String getEmail() { return email; }
     public String getPasswordHash() { return passwordHash; }
     public boolean isActive() { return "Y".equals(activeFlag); }
+    public void setActiveFlag(String activeFlag) { this.activeFlag = activeFlag; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
     public Set<AppRole> getRoles() { return Set.copyOf(roles); }
 }

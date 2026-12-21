@@ -7,6 +7,7 @@ import { UserProfile } from '../shared/auth.models';
 export class DashboardComponent implements OnInit {
   profile: UserProfile | null = null;
   get firstName(): string { return this.profile?.displayName.split(' ')[0] || 'there'; }
+  get isAdmin(): boolean { return this.profile?.roles?.includes('ROLE_ADMIN') ?? false; }
 
   constructor(private readonly auth: AuthService, private readonly router: Router) {}
 
