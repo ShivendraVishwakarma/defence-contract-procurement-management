@@ -4,7 +4,7 @@
       <div>
         <p class="eyebrow">DP / PROCUREMENT DESK · CONTROL CENTRE</p>
         <h1>Good day, {{ firstName }}.</h1>
-        <p class="lede">One clear view of contracts, requisitions, supplier evaluations, and billing.</p>
+        <p class="lede">One clear view of contracts, requisitions (purchase requests), supplier evaluations, and billing.</p>
         <div class="role-list" *ngIf="profile?.roles?.length">
           <span class="role-badge" *ngFor="let role of profile?.roles">{{ roleLabel(role) }}</span>
         </div>
@@ -15,7 +15,7 @@
       </div>
     </div>
     <div class="hero-actions">
-      <a routerLink="/procurement/new" class="primary-action">+ New requisition</a>
+      <a routerLink="/procurement/new" class="primary-action">+ New requisition (Purchase request)</a>
       <a routerLink="/contracts/new" class="secondary-action">+ New contract</a>
       <a *ngIf="isAdmin" routerLink="/users" class="secondary-action">Manage users</a>
     </div>
@@ -54,8 +54,8 @@
     </a>
     <a class="summary-card" routerLink="/procurement">
       <div class="card-top"><span class="module-number">02</span><span class="card-arrow">→</span></div>
-      <span class="card-title">Procurement</span>
-      <strong>Requests &amp; line items</strong>
+      <span class="card-title">Procurement (Buying)</span>
+      <strong>Requisitions (Purchase Requests)</strong>
       <small>Create purchase requests and itemized requirements.</small>
       <span class="open-link">Open workspace →</span>
     </a>
