@@ -52,6 +52,9 @@ playwright-report/
 # Generated reports and screenshots
 output/
 
+# Vercel local build cache
+.vercel/
+
 *.p12
 *.jks
 *.keystore
