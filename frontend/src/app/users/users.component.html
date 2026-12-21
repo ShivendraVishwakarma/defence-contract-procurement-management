@@ -41,31 +41,33 @@
   <section class="panel">
     <h2>Registered users</h2>
     <p class="muted" *ngIf="loading">Loading users...</p>
-    <table *ngIf="!loading && users.length">
-      <thead>
-        <tr>
-          <th>Username</th>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Role</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let u of users">
-          <td><strong>{{ u.username }}</strong></td>
-          <td>{{ u.displayName }}</td>
-          <td>{{ u.email }}</td>
-          <td><span class="pill" *ngFor="let r of u.roles">{{ roleLabel(r) }}</span></td>
-          <td>{{ u.active ? 'Active' : 'Inactive' }}</td>
-          <td>
-            <button type="button" class="secondary small" (click)="toggleStatus(u)">
-              {{ u.active ? 'Deactivate' : 'Activate' }}
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-wrap" *ngIf="!loading && users.length">
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of users">
+            <td><strong>{{ u.username }}</strong></td>
+            <td>{{ u.displayName }}</td>
+            <td>{{ u.email }}</td>
+            <td><span class="pill" *ngFor="let r of u.roles">{{ roleLabel(r) }}</span></td>
+            <td>{{ u.active ? 'Active' : 'Inactive' }}</td>
+            <td>
+              <button type="button" class="secondary small" (click)="toggleStatus(u)">
+                {{ u.active ? 'Deactivate' : 'Activate' }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 </div>

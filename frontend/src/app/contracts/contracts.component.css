@@ -6,12 +6,12 @@ h1 { margin: 0; color: var(--navy); font-size: clamp(24px, 2.8vw, 32px); font-we
   background: var(--surface); box-shadow: var(--shadow-sm);
 }
 .records-heading {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
   padding: 18px 22px; border-bottom: 1px solid var(--border);
 }
 .records-heading h2 { margin: 0; color: var(--navy); font-size: 16px; font-weight: 700; }
 .records-heading p { margin: 4px 0 0; color: var(--text-muted); font-size: 12px; }
-.header-actions { display: flex; align-items: center; gap: 10px; }
+.header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .refresh-button, .retry-button, .create-button {
   padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
 }

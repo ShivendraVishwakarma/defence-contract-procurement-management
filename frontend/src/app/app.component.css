@@ -79,7 +79,7 @@
 .shell-main { min-width: 0; }
 
 @media (max-width: 780px) {
-  .topbar { padding: 0 14px; }
+  .topbar { padding: 0 14px; gap: 10px; }
   .account-name, .brand-text small { display: none; }
   .shell-body { grid-template-columns: 1fr; }
   .sidebar {
@@ -88,4 +88,14 @@
   }
   .nav-label, .sidebar-footer { display: none; }
   .sidebar a { flex: 0 0 auto; white-space: nowrap; font-size: 12.5px; min-height: 34px; border-left: 0; }
+}
+
+@media (max-width: 480px) {
+  .topbar { padding: 8px 12px; height: auto; min-height: 56px; flex-wrap: wrap; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; font-size: 12px; }
+  .brand-text strong { font-size: 11px; letter-spacing: 0.08em; }
+  .account { gap: 6px; }
+  .avatar { display: none; }
+  .theme-toggle, .signout-btn { padding: 5px 9px; font-size: 11px; margin-left: 0; }
 }

@@ -1,4 +1,4 @@
-.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 18px; }
+.page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 18px; }
 h1 { margin: 0; font-size: clamp(24px, 2.8vw, 32px); font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
 h2 { margin: 0 0 14px; font-size: 16px; font-weight: 700; color: var(--navy); }
 .sub { margin: 4px 0 0; color: var(--text-muted); font-size: 13.5px; }
@@ -14,6 +14,7 @@ button.primary { background: var(--navy); color: #fff; border: 1px solid var(--n
 button.primary:hover:not(:disabled) { background: var(--teal); border-color: var(--teal); }
 button.secondary { background: #fff; color: var(--navy); border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 button.small { padding: 5px 10px; font-size: 12px; }
+.table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th { text-align: left; padding: 11px 12px; background: #f8fafc; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-bottom: 1px solid var(--border); }
 td { text-align: left; padding: 12px; border-bottom: 1px solid #f1f5f9; color: #334155; }
