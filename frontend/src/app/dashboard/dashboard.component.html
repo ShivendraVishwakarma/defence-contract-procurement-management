@@ -1,59 +1,95 @@
-<div class="workspace">
-  <header class="topbar">
-    <a class="brand" routerLink="/dashboard" aria-label="J14 dashboard"><span class="brand-mark">J14</span><span>PROCUREMENT SYSTEM</span></a>
-    <div class="account"><span class="avatar">{{ profile?.displayName?.charAt(0) || 'U' }}</span><span class="account-name">{{ profile?.displayName || 'Loading profile' }}</span><button type="button" (click)="signOut()">Sign out</button></div>
-  </header>
-  <div class="layout">
-    <aside class="sidebar">
-      <p class="nav-label">WORKSPACE</p>
-      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><span>◫</span> Overview</a>
-      <p class="nav-label section-label">MANAGEMENT</p>
-      <a routerLink="/contracts" routerLinkActive="active"><span>▤</span> Contracts</a>
-      <a routerLink="/procurement" routerLinkActive="active"><span>⌑</span> Procurement</a>
-      <a routerLink="/vendors" routerLinkActive="active"><span>◇</span> Vendors</a>
-      <a routerLink="/invoices" routerLinkActive="active"><span>▧</span> Invoices &amp; payments</a>
-      <a *ngIf="isAdmin" routerLink="/users" routerLinkActive="active"><span>⊕</span> Users (Admin)</a>
-      <div class="sidebar-note"><span class="status-dot"></span><span>Fictional training<br />environment</span></div>
-    </aside>
-
-    <main class="content">
-      <section class="hero">
-        <div class="welcome-row">
-          <div>
-            <p class="eyebrow">J14 / PROCUREMENT DESK <span></span> CONTROL CENTRE</p>
-            <h1>Good day, {{ firstName }}.</h1>
-            <p class="lede">One clear view of contracts, procurement and supplier activity.</p>
-            <div class="role-list" *ngIf="profile?.roles?.length">
-              <span class="role-badge" *ngFor="let role of profile?.roles">{{ roleLabel(role) }}</span>
-            </div>
-          </div>
-          <div class="hero-badge"><span class="pulse"></span><strong>Workspace online</strong><small>Secure project session</small></div>
+<div class="page">
+  <section class="hero">
+    <div class="welcome-row">
+      <div>
+        <p class="eyebrow">DP / PROCUREMENT DESK · CONTROL CENTRE</p>
+        <h1>Good day, {{ firstName }}.</h1>
+        <p class="lede">One clear view of contracts, requisitions, supplier evaluations, and billing.</p>
+        <div class="role-list" *ngIf="profile?.roles?.length">
+          <span class="role-badge" *ngFor="let role of profile?.roles">{{ roleLabel(role) }}</span>
         </div>
-        <div class="hero-actions">
-          <a routerLink="/procurement/new" class="primary-action"><span class="action-plus">+</span> New requisition</a>
-          <a routerLink="/contracts" class="secondary-action">Browse contracts <span>↗</span></a>
-        </div>
-      </section>
+      </div>
+      <div class="hero-badge">
+        <span class="online-pill"><span class="pulse"></span> Workspace online</span>
+        <small>Session &amp; CSRF protected</small>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a routerLink="/procurement/new" class="primary-action">+ New requisition</a>
+      <a routerLink="/contracts/new" class="secondary-action">+ New contract</a>
+      <a *ngIf="isAdmin" routerLink="/users" class="secondary-action">Manage users</a>
+    </div>
+  </section>
 
-      <section class="metric-grid" aria-label="Workspace status">
-        <div class="metric-card"><span class="metric-icon teal">◫</span><div><strong>04</strong><span>active workspaces</span></div><small>Ready to use</small></div>
-        <div class="metric-card"><span class="metric-icon blue">◉</span><div><strong>100%</strong><span>session protected</span></div><small>CSRF enabled</small></div>
-        <div class="metric-card"><span class="metric-icon gold">◆</span><div><strong>J14</strong><span>training environment</span></div><small>Fictional records</small></div>
-      </section>
+  <section class="metric-grid" aria-label="Workspace status">
+    <div class="metric-card">
+      <span class="metric-icon teal">04</span>
+      <div><strong>Workspaces</strong><span>Contracts, Requests, Vendors, Billing</span></div>
+    </div>
+    <div class="metric-card">
+      <span class="metric-icon navy">100%</span>
+      <div><strong>Session Protected</strong><span>BCrypt + HttpOnly + CSRF</span></div>
+    </div>
+    <div class="metric-card">
+      <span class="metric-icon gold">DP</span>
+      <div><strong>Cloud PostgreSQL</strong><span>Fictional training data</span></div>
+    </div>
+  </section>
 
-      <div class="section-heading"><div><p class="eyebrow">WORKSPACE MODULES</p><h2>Move work forward</h2></div><span class="section-note">Four connected workstreams</span></div>
-      <section class="summary-grid" aria-label="Module overview">
-        <a class="summary-card contracts-card" routerLink="/contracts"><div class="card-top"><span class="module-number">01</span><span class="card-icon">▤</span><span class="card-arrow">↗</span></div><span class="card-title">Contracts</span><strong>Repository &amp; lifecycle</strong><small>Manage agreements, values and status.</small><span class="open-link">Open workspace <b>→</b></span></a>
-        <a class="summary-card procurement-card" routerLink="/procurement"><div class="card-top"><span class="module-number">02</span><span class="card-icon">⌑</span><span class="card-arrow">↗</span></div><span class="card-title">Procurement</span><strong>Requests &amp; planning</strong><small>Coordinate requirements and line items.</small><span class="open-link">Open workspace <b>→</b></span></a>
-        <a class="summary-card vendors-card" routerLink="/vendors"><div class="card-top"><span class="module-number">03</span><span class="card-icon">◇</span><span class="card-arrow">↗</span></div><span class="card-title">Vendors</span><strong>Evaluation &amp; selection</strong><small>Record supplier scores and recommendations.</small><span class="open-link">Open workspace <b>→</b></span></a>
-        <a class="summary-card invoices-card" routerLink="/invoices"><div class="card-top"><span class="module-number">04</span><span class="card-icon">▧</span><span class="card-arrow">↗</span></div><span class="card-title">Invoices</span><strong>Payments &amp; tracking</strong><small>Track billing, due dates and payments.</small><span class="open-link">Open workspace <b>→</b></span></a>
-      </section>
-
-      <section class="bottom-grid">
-        <div class="activity-panel"><div class="panel-mark">J14</div><div><p class="eyebrow">PROJECT NOTE</p><h2>Built for confident decisions.</h2><p>Keep procurement records organised from the first request through supplier review, contract delivery and payment.</p></div></div>
-        <div class="trust-panel"><div class="trust-icon">✓</div><div><strong>Fictional training data</strong><p>No classified or operational defence information is used.</p></div></div>
-      </section>
-      <p class="disclaimer">ABES Engineering College · MCA · Defence Contract and Procurement Management</p>
-    </main>
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">WORKSPACE MODULES</p>
+      <h2>Move work forward</h2>
+    </div>
+    <span class="section-note">Connected procurement workflow</span>
   </div>
+
+  <section class="summary-grid" aria-label="Module overview">
+    <a class="summary-card" routerLink="/contracts">
+      <div class="card-top"><span class="module-number">01</span><span class="card-arrow">→</span></div>
+      <span class="card-title">Contracts</span>
+      <strong>Repository &amp; lifecycle</strong>
+      <small>Manage supplier agreements, values, and statuses.</small>
+      <span class="open-link">Open workspace →</span>
+    </a>
+    <a class="summary-card" routerLink="/procurement">
+      <div class="card-top"><span class="module-number">02</span><span class="card-arrow">→</span></div>
+      <span class="card-title">Procurement</span>
+      <strong>Requests &amp; line items</strong>
+      <small>Create purchase requests and itemized requirements.</small>
+      <span class="open-link">Open workspace →</span>
+    </a>
+    <a class="summary-card" routerLink="/vendors">
+      <div class="card-top"><span class="module-number">03</span><span class="card-arrow">→</span></div>
+      <span class="card-title">Vendors</span>
+      <strong>Evaluation &amp; scoring</strong>
+      <small>Score suppliers (0–100) and record recommendations.</small>
+      <span class="open-link">Open workspace →</span>
+    </a>
+    <a class="summary-card" routerLink="/invoices">
+      <div class="card-top"><span class="module-number">04</span><span class="card-arrow">→</span></div>
+      <span class="card-title">Invoices</span>
+      <strong>Billing &amp; partial payments</strong>
+      <small>Track contract bills, due dates, and payments.</small>
+      <span class="open-link">Open workspace →</span>
+    </a>
+  </section>
+
+  <section class="bottom-grid">
+    <div class="activity-panel">
+      <div class="panel-mark">DP</div>
+      <div>
+        <p class="eyebrow">END-TO-END TRACEABILITY</p>
+        <h2>Built for confident decisions.</h2>
+        <p>Track every procurement step from initial requisition through supplier evaluation, contract delivery, invoicing, and partial payment.</p>
+      </div>
+    </div>
+    <div class="trust-panel">
+      <div class="trust-icon">✓</div>
+      <div>
+        <strong>Fictional training data</strong>
+        <p>Academic prototype — no classified or operational defence data is used.</p>
+      </div>
+    </div>
+  </section>
 </div>

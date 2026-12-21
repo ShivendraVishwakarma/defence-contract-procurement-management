@@ -4,6 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../shared/auth.service';
+import { ThemeService } from '../shared/theme.service';
 
 @Component({ selector: 'app-login', templateUrl: './login.component.html', styleUrls: ['./login.component.css'] })
 export class LoginComponent {
@@ -14,7 +15,12 @@ export class LoginComponent {
     password: ['', [Validators.required, Validators.maxLength(72)]]
   });
 
-  constructor(private readonly formBuilder: FormBuilder, private readonly auth: AuthService, private readonly router: Router) {}
+  constructor(
+    private readonly formBuilder: FormBuilder,
+    private readonly auth: AuthService,
+    private readonly router: Router,
+    public readonly theme: ThemeService
+  ) {}
 
   submit(): void {
     this.errorMessage = '';

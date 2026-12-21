@@ -1,1 +1,29 @@
-.page{width:min(1120px,100%);margin:auto;padding:40px clamp(20px,5vw,64px);color:#264640}.page>a{color:#39776c;font-size:12px}.page header{margin:28px 0}.eyebrow{color:#56887e;font-size:10px;letter-spacing:.15em}.page h1{font-size:32px}.card{margin:22px 0;padding:20px;border:1px solid #e2e9e6;border-radius:10px;background:#fff}.card-head{display:flex;justify-content:space-between;align-items:center}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:12px;border-bottom:1px solid #edf1ef;font-size:12px}.primary,button{display:inline-block;padding:9px 13px;border:1px solid #276159;border-radius:5px;background:#276159;color:#fff;text-decoration:none;cursor:pointer}form{display:grid;gap:12px;max-width:680px}label{display:grid;gap:5px;font-size:12px}input,textarea,select{padding:9px;border:1px solid #ccd9d4;border-radius:5px;font:inherit}small,[role=alert]{color:#9a453d}form .primary{justify-self:start}
+.page header { margin: 0 0 22px; }
+.page h1 { margin: 0; font-size: clamp(24px, 2.8vw, 32px); font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+.card {
+  margin: 18px 0; padding: 20px 22px; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm);
+}
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.card-head h2, .card h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--navy); }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th {
+  padding: 11px 14px; color: var(--text-muted); background: #f8fafc;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+td { padding: 13px 14px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #334155; }
+tbody tr:hover { background: #f8fafc; }
+td a { color: var(--navy); font-weight: 700; }
+td a:hover { color: var(--teal); text-decoration: underline; }
+.primary, button {
+  display: inline-block; padding: 9px 15px; border: 1px solid var(--navy);
+  border-radius: 8px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.primary:hover, button:hover:not(:disabled) { background: var(--teal); border-color: var(--teal); }
+form { display: grid; gap: 14px; max-width: 680px; }
+label { display: grid; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--navy); }
+input, textarea, select { padding: 9px 12px; font-size: 13.5px; }
+small, [role=alert] { color: var(--danger); font-size: 12px; font-weight: 500; }
+form .primary { justify-self: start; }

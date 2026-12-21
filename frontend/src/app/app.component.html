@@ -1,1 +1,53 @@
-<router-outlet></router-outlet>
+<ng-container *ngIf="!isLoginPage && profile; else bareOutlet">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" routerLink="/dashboard" aria-label="DP dashboard">
+        <span class="brand-mark">DP</span>
+        <span class="brand-text">
+          <strong>PROCUREMENT SYSTEM</strong>
+          <small>Contract &amp; Resource Desk</small>
+        </span>
+      </a>
+      <div class="account">
+        <button type="button" class="theme-toggle" (click)="theme.toggle()" [attr.aria-label]="theme.isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+          {{ theme.isDark ? '☀ Light' : '☾ Dark' }}
+        </button>
+        <span class="role-pill" *ngIf="primaryRole">{{ primaryRole }}</span>
+        <span class="avatar">{{ profile.displayName.charAt(0) || 'U' }}</span>
+        <span class="account-name">{{ profile.displayName }}</span>
+        <button type="button" class="signout-btn" (click)="signOut()">Sign out</button>
+      </div>
+    </header>
+
+    <div class="shell-body">
+      <aside class="sidebar">
+        <p class="nav-label">WORKSPACE</p>
+        <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Overview</a>
+
+        <p class="nav-label section-label">PROCUREMENT</p>
+        <a routerLink="/contracts" routerLinkActive="active">Contracts</a>
+        <a routerLink="/procurement" routerLinkActive="active">Requisitions</a>
+        <a routerLink="/vendors" routerLinkActive="active">Vendor Evaluation</a>
+        <a routerLink="/invoices" routerLinkActive="active">Invoices &amp; Payments</a>
+
+        <ng-container *ngIf="isAdmin">
+          <p class="nav-label section-label">ADMINISTRATION</p>
+          <a routerLink="/users" routerLinkActive="active">Users (Admin)</a>
+        </ng-container>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span>Fictional training<br />environment</span>
+        </div>
+      </aside>
+
+      <main class="shell-main">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #bareOutlet>
+  <router-outlet></router-outlet>
+</ng-template>

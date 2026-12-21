@@ -1,6 +1,6 @@
 <main class="login-page">
   <section class="intro-panel" aria-label="Project introduction">
-    <div class="brand"><span class="brand-mark">J14</span><span>PROCUREMENT SYSTEM</span></div>
+    <div class="brand"><span class="brand-mark">DP</span><span>PROCUREMENT SYSTEM</span></div>
     <div class="intro-copy">
       <p class="eyebrow">ABES ENGINEERING COLLEGE · MCA</p>
       <h1>Clarity across every contract.</h1>
@@ -9,8 +9,11 @@
     <div class="intro-footer"><span class="status-dot"></span> Fictional training environment</div>
   </section>
   <section class="form-panel" aria-labelledby="login-title">
+    <button type="button" class="login-theme-btn" (click)="theme.toggle()">
+      {{ theme.isDark ? '☀ Light' : '☾ Dark' }}
+    </button>
     <div class="form-wrap">
-      <div class="mobile-brand"><span class="brand-mark">J14</span><span>PROCUREMENT SYSTEM</span></div>
+      <div class="mobile-brand"><span class="brand-mark">DP</span><span>PROCUREMENT SYSTEM</span></div>
       <p class="eyebrow">WELCOME BACK</p>
       <h2 id="login-title">Sign in to your workspace</h2>
       <p class="subheading">Use your assigned project account to continue.</p>
@@ -28,6 +31,6 @@
       </form>
       <p class="security-note"><span aria-hidden="true">◆</span> Session protected · Passwords are never displayed</p>
     </div>
-    <footer>J14 · Defence Contract and Procurement Management <span>© ABES MCA Project</span></footer>
+    <footer>DP · Defence Contract and Procurement Management <span>© ABES MCA Project</span></footer>
   </section>
 </main>
